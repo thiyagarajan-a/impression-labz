@@ -1,164 +1,173 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0e0e0e;
-  --surface: #1a1a1a;
-  --surface-2: #222222;
-  --border: rgba(255, 255, 255, 0.08);
-  --text: #ede9dc;
-  --text-muted: #8a8578;
-  --text-dim: #4a4742;
-  --accent: #d4956a;
-  --accent-hover: #e0a87c;
-  --section-space: clamp(7rem, 10vw, 10rem);
-  --container-pad: clamp(1.5rem, 4vw, 3.5rem);
-  --card-pad: clamp(1.5rem, 3vw, 2.5rem);
-  --card-pad-lg: clamp(2rem, 4vw, 4rem);
+  --bg: #020818;
+  --surface: rgba(6, 14, 38, 0.8);
+  --surface-2: rgba(10, 20, 55, 0.9);
+  --border: rgba(56, 189, 248, 0.1);
+  --border-glow: rgba(56, 189, 248, 0.35);
+
+  --cyan: #38bdf8;
+  --cyan-bright: #00d4ff;
+  --violet: #8b5cf6;
+  --violet-light: #c4b5fd;
+  --green: #34d399;
+  --orange: #f97316;
+  --pink: #f43f5e;
+  --amber: #fbbf24;
+
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #475569;
+
+  --section-space: clamp(6rem, 10vw, 9rem);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  line-height: 1.75;
-  font-size: 16px;
 }
 
-section {
-  scroll-margin-top: 7rem;
-}
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
 
-h1, h2, h3, h4, h5 {
-  font-family: var(--font-space), var(--font-inter), sans-serif;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: var(--text);
-}
-
-p { line-height: 1.8; color: var(--text-muted); }
-
-/* Surface cards */
-.card {
+/* ── Glass ─────────────────────────────────────────────────────────────── */
+.glass {
   background: var(--surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--border);
-  border-radius: 20px;
 }
 
-.card-lg {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 28px;
-}
-
-.section-shell {
-  max-width: 80rem;
-  margin: 0 auto;
-  padding-left: var(--container-pad);
-  padding-right: var(--container-pad);
-}
-
-.section-header {
-  margin-bottom: clamp(3rem, 6vw, 4.5rem);
-}
-
-.stack-md > * + * {
-  margin-top: 1rem;
-}
-
-.stack-lg > * + * {
-  margin-top: 1.5rem;
-}
-
-/* Subtle inner glow on card hover */
-.card-hover {
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-.card-hover:hover {
-  border-color: rgba(212, 149, 106, 0.25);
-  background: #1e1d1b;
-}
-
-/* Accent text */
-.accent { color: var(--accent); }
-
-/* Accent gradient text */
+/* ── Gradient animated text ─────────────────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, #d4956a 0%, #e8b4a0 50%, #c47a52 100%);
+  background: linear-gradient(135deg, var(--cyan-bright) 0%, var(--violet-light) 55%, var(--cyan-bright) 100%);
+  background-size: 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: gpan 5s linear infinite;
 }
 
-/* Subtle top border accent */
-.accent-top {
-  border-top: 1px solid rgba(212, 149, 106, 0.35);
+@keyframes gpan {
+  from { background-position: 0%; }
+  to   { background-position: 200%; }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
-
-/* Typewriter cursor */
-.cursor {
-  display: inline-block;
-  width: 2px;
-  height: 0.85em;
-  background: var(--accent);
-  margin-left: 3px;
-  vertical-align: text-bottom;
-  animation: blink 1s step-end infinite;
+/* ── Grid background ────────────────────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+/* ── Float ──────────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-18px); }
+}
+.float { animation: float 7s ease-in-out infinite; }
+
+/* ── Ticker marquee ─────────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 30s linear infinite; }
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.section-shell {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
 }
 
-/* Fade up */
-.hover-lift {
-  transition: transform 0.25s ease;
-}
-.hover-lift:hover { transform: translateY(-3px); }
-
-/* Divider */
-.divider {
-  height: 1px;
-  background: var(--border);
+/* ── Label / badge ──────────────────────────────────────────────────────── */
+.label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cyan-bright);
 }
 
-/* Input placeholder */
-::placeholder {
-  color: var(--text-dim);
-  opacity: 1;
+/* ── Tilt card ──────────────────────────────────────────────────────────── */
+.tilt-card {
+  will-change: transform;
+  transition: transform 0.08s ease, box-shadow 0.3s ease;
 }
 
-/* Input focus */
+/* ── Form inputs ────────────────────────────────────────────────────────── */
+input,
+textarea,
+select {
+  width: 100%;
+  background: rgba(6, 14, 38, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 input:focus,
-textarea:focus {
-  border-color: rgba(212, 149, 106, 0.4) !important;
-  box-shadow: 0 0 0 3px rgba(212, 149, 106, 0.06);
+textarea:focus,
+select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1), 0 0 20px rgba(56, 189, 248, 0.05);
 }
 
-/* Subtle dot grid for backgrounds */
-.dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 28px 28px;
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-dim);
 }
 
-/* Ghost button hover — avoids inline event handler flicker */
-.hover-ghost-btn:hover {
-  border-color: rgba(212, 149, 106, 0.4) !important;
-  color: var(--text) !important;
+select option {
+  background: #0a0d1f;
+  color: var(--text);
 }
 
-/* Strip bottom border from last item in feature lists */
-.feature-list > *:last-child {
-  border-bottom: none !important;
+/* ── Neon hover ─────────────────────────────────────────────────────────── */
+.neon-hover {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.neon-hover:hover {
+  border-color: rgba(56, 189, 248, 0.3) !important;
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.07), inset 0 0 30px rgba(56, 189, 248, 0.02);
+}
+
+/* ── Spinner ────────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
 }
