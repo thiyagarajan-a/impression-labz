@@ -27,6 +27,22 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  border-width: 0;
+  border-style: solid;
+}
+
+/* Remove all browser default button/link outlines; use focus-visible only */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 html {
